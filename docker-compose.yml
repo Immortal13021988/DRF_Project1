@@ -11,6 +11,17 @@ services:
       - db
       - redis
       - celery
+  nginx:
+    build:
+      context: ./nginx
+    ports:
+    - "80:80"
+    voLumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - static_volume:/app/staticfiles
+    depends_on:
+      - web
+
 
   db:
     image: postgres:17
@@ -48,3 +59,4 @@ services:
 volumes:
   postgres_data:
   static_volume:
+  redis_volume:
