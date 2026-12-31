@@ -37,13 +37,13 @@ jobs:
           POSTGRES_USER: django
           POSTGRES_PASSWORD: django
           POSTGRES_DB: django
-          ports:
-            - 5432: 5432
-          options: >-
-            --health-cmd "pg_isready -U django"
-            --health-interval 10s
-            --health-timeout 5s
-            --health-retries 5
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U django"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Check out code
@@ -64,10 +64,10 @@ jobs:
       - name: Run tests
         env:
           SECRET_KEY: test-secret-key
-          DB_NAME: django
-          DB_USER: django
-          DB_PASSWORD: django
-          DB_HOST: 127.0.0.1
-          DB_PORT: 5432
+          DATABASE_NAME: django
+          DATABASE_USER: django
+          DATABASE_PASSWORD: django
+          DATABASE_HOST: 127.0.0.1
+          DATABASE_PORT: 5432
         run: |
           poetry run python manage.py test
