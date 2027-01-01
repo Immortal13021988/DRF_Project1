@@ -171,6 +171,9 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 
+CSRF_TRUSTED_ORIGINS = ["http://153.51.178.188"]
+
+
 CELERY_BEAT_SCHEDULE = {
     'deactivate_users': {
         'task': 'users.tasks.deactivate_users',  # Путь к задаче
