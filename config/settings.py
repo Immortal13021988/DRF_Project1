@@ -124,8 +124,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
 
-LOGIN_REDIRECT_URL = "#"
-LOGOUT_REDIRECT_URL = "#"
+LOGIN_REDIRECT_URL = "admin:index"
+LOGOUT_REDIRECT_URL = "admin:login"
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
@@ -189,7 +189,7 @@ if "test" in sys.argv:
         }
     }
 
-
+"""Добавил потому что логово не видно, очень могло при попытках понять почему ЛОГАУТ выдает 500"""
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
