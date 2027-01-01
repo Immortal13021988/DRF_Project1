@@ -8,13 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Poetry
         run: pipx install poetry
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: poetry
@@ -47,13 +47,13 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Poetry
         run: pipx install poetry
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: poetry
@@ -71,3 +71,24 @@ jobs:
           DATABASE_PORT: 5432
         run: |
           poetry run python manage.py test
+
+  build:
+    name: Build and push
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Log in to Docker Hub
+        run: echo ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }} | docker login -u ${{ secrets.DOCKER_HUB_USERNAME }} --password-stdin
+
+      - name: Build image
+        run: docker build -t ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:latest -t ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }} .
+
+      - name: Push image
+        run: |
+          docker push ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:latest
+          docker push ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }}
