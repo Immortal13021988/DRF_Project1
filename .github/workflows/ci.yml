@@ -108,12 +108,13 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           script: |
-              docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }}
-              docker stop django-app || true
-              docker rm django-app || true
-              docker run -d --name django-app -p 80:8000 \
-                --env-file /home/${{ secrets.SSH_USER }}/.env \
-                ${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }}
+            cd ~/django_project
+            git pull
+            grep -q '^WEB_IMAGE=' .env \
+              && sed -i "s|^WEB_IMAGE=.*|WEB_IMAGE=${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }}|" .env \
+              || echo "WEB_IMAGE=${{ secrets.DOCKER_HUB_USERNAME }}/django-app:${{ github.sha }}" >> .env
+            docker compose pull
+            docker compose up -d
 
 
 #      - name: Set up SSH
