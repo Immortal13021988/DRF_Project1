@@ -184,7 +184,7 @@ class SubscriptionTestCase(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        self.assertEqual(response.data["message"], "Подписка добавлена")
+        self.assertEqual(response.data["message"], "Подписка добавлена у test@test.ru")
         self.assertTrue(
             Subscription.objects.filter(
                 course_sub=self.course.pk, user_sub=self.user.pk
